@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>満州事変と軍部台頭クイズ</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{
+  font-family:'M PLUS Rounded 1c',sans-serif;
+  text-align:center;
+  background:linear-gradient(135deg,#fde68a,#bfdbfe);
+}
+
+h1{margin-top:30px;}
+
+.menuBtn{
+  display:block;
+  margin:15px auto;
+  padding:20px;
+  width:380px;
+  font-size:22px;
+  border:none;
+  border-radius:25px;
+  color:white;
+  cursor:pointer;
+}
+
+.sec1{background:#60a5fa;}
+.sec2{background:#34d399;}
+.sec3{background:#f472b6;}
+
+#quizBox{display:none;margin-top:30px;}
+
+.choice{
+  display:block;
+  margin:10px auto;
+  padding:14px;
+  width:350px;
+  font-size:18px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  background:white;
+}
+
+.correct{background:#86efac !important;}
+.wrong{background:#fca5a5 !important;}
+
+#timer{font-size:20px;color:#ef4444;margin-bottom:10px;}
+#feedback{margin-top:10px;font-size:18px;font-weight:bold;}
+
+.resultBtn{
+  margin:10px;
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:20px;
+  background:#818cf8;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🌏 満州事変〜軍部の台頭 🌏</h1>
+
+<div id="menu">
+  <button class="menuBtn sec1" onclick="startSection(1)">セクション1（1〜13）</button>
+  <button class="menuBtn sec2" onclick="startSection(2)">セクション2（14〜19）</button>
+  <button class="menuBtn sec3" onclick="startSection(3)">セクション3（20〜25）</button>
+</div>
+
+<div id="quizBox">
+  <div id="timer"></div>
+  <h2 id="question"></h2>
+  <div id="choices"></div>
+  <div id="feedback"></div>
+</div>
+
+<div id="result"></div>
+
+<script>
+
+const quizData = [
+
+/* セクション1：中国の情勢 */
+{sec:1,q:"清王朝最後の皇帝は？",
+choices:["溥儀","張学良","袁世凱","蒋介石"],a:"溥儀"},
+
+{sec:1,q:"これをきっかけとする中国の激動は？",
+choices:["満州事変","辛亥革命","北伐","五・四運動"],a:"満州事変"},
+
+{sec:1,q:"南満州鉄道を爆破した場所は？",
+choices:["柳条湖","奉天","旅順","大連"],a:"柳条湖"},
+
+{sec:1,q:"その事件名は？",
+choices:["柳条湖事件","奉天事件","満州事件","北平事件"],a:"柳条湖事件"},
+
+{sec:1,q:"当時の日本内閣は？",
+choices:["若槻礼次郎","浜口雄幸","犬養毅","田中義一"],a:"若槻礼次郎"},
+
+{sec:1,q:"若槻内閣が決めた方針は？",
+choices:["不拡大方針","積極外交","南進政策","満蒙独立"],a:"不拡大方針"},
+
+{sec:1,q:"溥儀を首相とした国は？",
+choices:["満州国","中華民国","清","蒙古国"],a:"満州国"},
+
+{sec:1,q:"ここまでの流れを何という？",
+choices:["満州事変","日華事変","北伐","排日運動"],a:"満州事変"},
+
+{sec:1,q:"国際連盟の調査団長は？",
+choices:["リットン","ウィルソン","チェンバレン","ケロッグ"],a:"リットン"},
+
+{sec:1,q:"その調査団の報告書は？",
+choices:["リットン報告書","ジュネーブ宣言","満州報告書","国際連盟声明"],a:"リットン報告書"},
+
+{sec:1,q:"国連脱退時の日本代表は？",
+choices:["松岡洋右","広田弘毅","斎藤実","吉田茂"],a:"松岡洋右"},
+
+{sec:1,q:"1933年5月の停戦協定は？",
+choices:["塘沽停戦協定","日満議定書","日華基本条約","下関条約"],a:"塘沽停戦協定"},
+
+{sec:1,q:"万里の長城を越えた日本の動きは？",
+choices:["華北分離工作","満蒙開拓","北伐","長征"],a:"華北分離工作"},
+
+/* セクション2：日本内部 */
+{sec:2,q:"一人一殺主義の団体は？",
+choices:["血盟団","黒龍会","国民同盟","青年将校団"],a:"血盟団"},
+
+{sec:2,q:"血盟団を組織したのは？",
+choices:["井上日召","井上準之助","団琢磨","河本大作"],a:"井上日召"},
+
+{sec:2,q:"血盟団に暗殺された人物は？",
+choices:["井上準之助","犬養毅","浜口雄幸","若槻礼次郎"],a:"井上準之助"},
+
+{sec:2,q:"犬養毅が殺害された事件は？",
+choices:["五・一五事件","二・二六事件","血盟団事件","満州事変"],a:"五・一五事件"},
+
+{sec:2,q:"その後に組閣したのは？",
+choices:["斎藤実","岡田啓介","広田弘毅","若槻礼次郎"],a:"斎藤実"},
+
+{sec:2,q:"1932年9月に調印した議定書は？",
+choices:["日満議定書","日独防共協定","塘沽停戦協定","三国同盟"],a:"日満議定書"},
+
+/* セクション3：軍部台頭 */
+{sec:3,q:"斎藤実の後に組閣したのは？",
+choices:["岡田啓介","広田弘毅","東條英機","近衛文麿"],a:"岡田啓介"},
+
+{sec:3,q:"二・二六事件で殺害された人物の一人は？",
+choices:["渡辺錠太郎","鈴木貫太郎","犬養毅","吉田茂"],a:"渡辺錠太郎"},
+
+{sec:3,q:"その事件で重傷を負ったのは？",
+choices:["鈴木貫太郎","斎藤実","高橋是清","岡田啓介"],a:"鈴木貫太郎"},
+
+{sec:3,q:"1936年2月26日の事件は？",
+choices:["二・二六事件","五・一五事件","血盟団事件","満州事変"],a:"二・二六事件"},
+
+{sec:3,q:"第32代内閣総理大臣は？",
+choices:["広田弘毅","岡田啓介","東條英機","斎藤実"],a:"広田弘毅"},
+
+{sec:3,q:"大臣を現役武官に限定した制度は？",
+choices:["軍部大臣現役武官制","統帥権干犯問題","軍令部拡張","国家総動員法"],a:"軍部大臣現役武官制"}
+
+];
+
+let currentSection,currentQuiz,index,score,timer,timeLeft;
+let mistakes=[];
+
+function startSection(sec){
+  currentSection=sec;
+  currentQuiz=quizData.filter(q=>q.sec===sec);
+  index=0;
+  score=0;
+  mistakes=[];
+  document.getElementById("menu").style.display="none";
+  document.getElementById("result").innerHTML="";
+  document.getElementById("quizBox").style.display="block";
+  nextQuestion();
+}
+
+function nextQuestion(){
+  if(index>=currentQuiz.length){ finishSection(); return; }
+
+  document.getElementById("feedback").innerHTML="";
+  const q=currentQuiz[index];
+  document.getElementById("question").innerText=`Q${index+1}. ${q.q}`;
+
+  let shuffled=[...q.choices].sort(()=>Math.random()-0.5);
+  const div=document.getElementById("choices");
+  div.innerHTML="";
+
+  shuffled.forEach(choice=>{
+    const btn=document.createElement("button");
+    btn.className="choice";
+    btn.innerText=choice;
+    btn.onclick=()=>answer(choice);
+    div.appendChild(btn);
+  });
+
+  startTimer();
+}
+
+function startTimer(){
+  timeLeft=10;
+  document.getElementById("timer").innerText=`⏰ 残り${timeLeft}秒`;
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    timeLeft--;
+    document.getElementById("timer").innerText=`⏰ 残り${timeLeft}秒`;
+    if(timeLeft<=0){
+      clearInterval(timer);
+      answer("");
+    }
+  },1000);
+}
+
+function answer(choice){
+  clearInterval(timer);
+  const correct=currentQuiz[index].a;
+  const buttons=document.querySelectorAll(".choice");
+  const feedback=document.getElementById("feedback");
+
+  buttons.forEach(btn=>{
+    btn.disabled=true;
+    if(btn.innerText===correct) btn.classList.add("correct");
+    if(btn.innerText===choice && choice!==correct) btn.classList.add("wrong");
+  });
+
+  if(choice===correct){
+    score++;
+    feedback.innerHTML="⭕ 正解！";
+    feedback.style.color="green";
+  }else{
+    mistakes.push({question:currentQuiz[index].q,correct:correct});
+    feedback.innerHTML=`❌ 正解：${correct}`;
+    feedback.style.color="red";
+  }
+
+  setTimeout(()=>{
+    index++;
+    nextQuestion();
+  },1500);
+}
+
+function finishSection(){
+  document.getElementById("quizBox").style.display="none";
+
+  let html=`<h2>🎉 セクション終了 🎉</h2>`;
+  html+=`<p>得点: ${score} / ${currentQuiz.length}</p>`;
+
+  if(mistakes.length>0){
+    html+="<h3>間違えた問題</h3>";
+    mistakes.forEach(m=>{
+      html+=`<p>問題: ${m.question}<br>正解: ${m.correct}</p>`;
+    });
+  }
+
+  html+=`<button class="resultBtn" onclick="goMenu()">最初に戻る</button>`;
+  if(currentSection<3){
+    html+=`<button class="resultBtn" onclick="startSection(${currentSection+1})">次のセクションへ</button>`;
+  }
+
+  document.getElementById("result").innerHTML=html;
+}
+
+function goMenu(){
+  document.getElementById("result").innerHTML="";
+  document.getElementById("menu").style.display="block";
+}
+</script>
+</body>
+</html>
